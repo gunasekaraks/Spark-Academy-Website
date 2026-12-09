@@ -3,9 +3,6 @@ import { useState } from "react";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "../components/ui/dialog";
 import { PageIntro, JoinCTA } from "../components/academy";
 import { pageHead } from "../lib/academy";
-import photo1 from "../assets/IMG_7899.asset.json";
-import photo2 from "../assets/IMG_7901.asset.json";
-import photo3 from "../assets/IMG_7876.asset.json";
 const photos = [
   {
     url: "/gallery/programming-class.jpeg",
@@ -63,30 +60,6 @@ const photos = [
       "An instructor holds up a component while showing an RFID reader diagram to students.",
     width: 1280,
     height: 960,
-  },
-  {
-    url: photo1.url,
-    title: "Code meets electronics",
-    category: "Robotics Classes",
-    description: "Hands-on work with Arduino programming, breadboards and sensors.",
-    width: 1024,
-    height: 768,
-  },
-  {
-    url: photo2.url,
-    title: "Learning, together",
-    category: "Robotics Classes",
-    description: "A classroom session exploring electronics and programming.",
-    width: 1024,
-    height: 768,
-  },
-  {
-    url: photo3.url,
-    title: "A little guidance. A big discovery.",
-    category: "Robotics Classes",
-    description: "An instructor helping a learner explore electronic components.",
-    width: 1024,
-    height: 768,
   },
 ];
 export const Route = createFileRoute("/gallery")({

@@ -4,9 +4,6 @@ import { ChevronLeft, ChevronRight, Play } from 'lucide-react';
 import { ArrowRight, ArrowUpRight, Bot, Code2, Cpu, Lightbulb, Wrench, GraduationCap, Target, Zap, Braces, Check, Atom, Sparkles } from 'lucide-react';
 import { CourseCard, Eyebrow, FAQ, JoinCTA } from '../components/academy';
 import { categories, filterCourses, pageHead } from '../lib/academy';
-import codingPhoto from '../assets/IMG_7899.asset.json';
-import classroomPhoto from '../assets/IMG_7901.asset.json';
-import mentoringPhoto from '../assets/IMG_7876.asset.json';
 
 const classroomShorts = ['rNbvNxVCGGA', 'tqEXHsajRJk', 'AnVQWBOinEI', 'Zcjfn6bRyVU'];
 export const Route=createFileRoute('/')({validateSearch:(s:Record<string,unknown>):{category?:string}=>({category:typeof s['category']==='string'?s['category']:'All Courses'}),head:()=>pageHead('Empowering Young Minds to Build the Future','Hands-on robotics, programming and STEM education for the next generation of innovators in Sri Lanka.'),component:Index});
@@ -46,15 +43,15 @@ function Index(){const {category='All Courses'}=Route.useSearch();const navigate
     </div>
     <div className="student-work-photos">
       <figure>
-        <img src={codingPhoto.url} alt="Spark Academy students working with electronics and Arduino code" width="1024" height="768" loading="lazy"/>
+        <img src="/gallery/school-workshop-build.jpeg" alt="Students assembling a wheeled robot at a school workshop" width="1280" height="960" loading="lazy"/>
         <figcaption>Hands-on robotics</figcaption>
       </figure>
       <figure>
-        <img src={classroomPhoto.url} alt="Students following along in an electronics and programming class" width="1024" height="768" loading="lazy"/>
+        <img src="/gallery/school-workshop-coding.jpeg" alt="Students looking at a board diagram on a laptop" width="1280" height="794" loading="lazy"/>
         <figcaption>Learning together</figcaption>
       </figure>
       <figure>
-        <img src={mentoringPhoto.url} alt="An instructor helping a student work with electronic components" width="1024" height="768" loading="lazy"/>
+        <img src="/gallery/school-workshop-circuits.jpeg" alt="An instructor helping students work with electronic components" width="1280" height="960" loading="lazy"/>
         <figcaption>Guidance as they build</figcaption>
       </figure>
     </div>
