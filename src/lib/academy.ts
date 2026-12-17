@@ -1,39 +1,203 @@
-export const registrationUrl = 'https://forms.gle/eMphbttGnhVBxNRY7';
-export const portalUrl = 'https://learnova.sparkacademy.lk/';
-export const whatsappUrl = 'https://wa.me/94711542734';
-export const academyLocations = ['Apex, Matara', 'Sathra, Tangalle'];
-export const categories = ['All Courses', 'Robotics', 'Programming', 'STEM', 'Mathematics'];
+export const registrationUrl = "https://forms.gle/YENXBKPLPrHNiyF17";
+export const portalUrl = "https://learnova.sparkacademy.lk/";
+export const whatsappUrl = "https://wa.me/94711542734";
+export const academyLocations = ["Apex, Matara", "Sathra, Tangalle"];
+export const categories = ["All Courses", "STEM", "Olympiad", "Programming", "Robotics"];
 export const courses = [
- {slug:'kids-robotics',title:'Kids Robotics',category:'Robotics',level:'Beginner',description:'Little builders. Big possibilities. Discover electronics, coding and the joy of bringing your first robot to life.',image:'/courses/kids-robotics.webp',fee:'LKR 18,000',duration:'Schedule on inquiry',status:'Enquire to join',published:true,modules:['Circuits, electronics & microcontrollers','Scratch & Arduino IDE programming','LEDs, motors & sensors','Build an obstacle-avoiding robot','Final robotics competition'],prerequisite:'No prior experience needed.'},
- {slug:'kids-programming',title:'Kids Programming',category:'Programming',level:'Beginner',description:'Turn imagination into interactive stories, animations and games. A creative first step into the world of code.',image:'/courses/kids-programming.webp',fee:'LKR 18,000',duration:'Schedule on inquiry',status:'Enquire to join',published:true,modules:['Getting started with Scratch','Animations, stories & games','Loops, conditions & variables','Advanced Scratch & introduction to Python','Final project & presentation'],prerequisite:'Beginner-friendly; no prior coding experience needed.'},
- {slug:'advanced-robotics',title:'Advanced Robotics',category:'Robotics',level:'Advanced',description:'Go beyond the basics with microcontrollers, smart systems and engineering projects that solve real-world problems.',image:'/courses/advanced-robotics.webp',fee:'LKR 20,000',duration:'12 weeks',status:'Enquire to join',published:true,modules:['Arduino, ESP32 & the Internet of Things','Motor control, sensors & communication protocols','PCB design with EasyEDA','3D modeling with Fusion 360 or SolidWorks','Automation & advanced robotics projects','Line-following robot competition'],prerequisite:'Some prior robotics knowledge is recommended.'},
- {slug:'advanced-programming',title:'Advanced Programming',category:'Programming',level:'Advanced',description:'Explore programming logic, algorithms, web design, databases and application development with HTML, CSS, JavaScript and SQL.',image:'/courses/advanced-programming.webp',fee:'Not yet announced',duration:'Not yet announced',status:'Coming soon',published:false,modules:['Detailed syllabus to be announced'],prerequisite:'Prerequisites to be confirmed.'},
- {slug:'intermediate-robotics',title:'Intermediate Robotics',category:'Robotics',level:'Intermediate',description:'A proposed pathway into microcontrollers, embedded programming, motor control and more advanced robotics projects.',image:'/courses/intermediate-robotics.webp',fee:'Not yet announced',duration:'Not yet announced',status:'Programme in planning',published:false,modules:['Programme details pending confirmation'],prerequisite:'Prerequisites to be confirmed.'},
- {slug:'stem-education',title:'STEM Education Programme',category:'STEM',level:'Exploration',description:'A proposed hands-on exploration of science, technology, engineering and mathematics through experiments and creative projects.',image:'/courses/stem-education.webp',fee:'Not yet announced',duration:'Not yet announced',status:'Programme in planning',published:false,modules:['Programme details pending confirmation'],prerequisite:'Eligibility to be confirmed.'},
- {slug:'mathematics-olympiad',title:'Mathematics Olympiad Training',category:'Mathematics',level:'Problem solving',description:'A proposed programme for mathematical reasoning, logical thinking and competitive problem-solving.',image:'/courses/kids-programming.webp',fee:'Not yet announced',duration:'Not yet announced',status:'Programme in planning',published:false,modules:['Programme details pending confirmation'],prerequisite:'Eligibility to be confirmed.'},
-];
-export type Course = typeof courses[number];
-export function filterCourses(category: string, activeOnly = false) { return courses.filter(c => (!activeOnly || c.published) && (category === 'All Courses' || c.category === category)); }
+  {
+    slug: "stem-education",
+    image: "/gallery/school-workshop-circuits.jpeg",
+    collage: ["/gallery/school-workshop-build.jpeg", "/gallery/school-workshop-rover.jpeg"],
+    imagePosition: "50% 40%",
+    imageAlt: "An instructor helps students connect electronic components at a school workshop.",
+    title: "STEM Education Programme",
+    category: "STEM",
+    level: "Exploration",
+    description:
+      "Build a torch, design a lantern and invent a gadget. Young makers explore how electricity flows through circuits they assemble themselves.",
+    published: false,
+    modules: [
+      "Light an LED and make a name card",
+      "Build a mini torch with a homemade switch",
+      "Test resistors and adjust lamp brightness",
+      "Design a decorative lantern or desk lamp",
+      "Explore smart devices and sensors",
+      "Build, test and present an original invention",
+    ],
+    prerequisite: "No previous electronics experience needed.",
+  },
+  {
+    slug: "mathematics-olympiad",
+    image: "/student-certificates.jpg",
+    collage: ["/student-certificate-presentation.jpg", "/gallery/programming-class.jpeg"],
+    imagePosition: "50% 68%",
+    imageAlt: "Spark Academy students display their completion certificates.",
+    title: "Mathematics Olympiad Training",
+    category: "Olympiad",
+    level: "Problem solving",
+    description:
+      "Solve Sri Lankan Mathematics Competition-style problems and explain why each solution works. Progress from visual puzzles to written proofs.",
+    published: false,
+    modules: [
+      "Foundation: number patterns, factors and fractions",
+      "Geometry and spatial reasoning",
+      "Intermediate: counting strategies and logical puzzles",
+      "Algebra, sequences and invariants",
+      "Advanced: constructing and checking proofs",
+      "Timed practice and solution reviews",
+    ],
+    prerequisite:
+      "A reasoning assessment helps identify the right track. Advanced learners should be comfortable writing proofs.",
+  },
+  {
+    slug: "kids-programming",
+    image: "/gallery/programming-class.jpeg",
+    collage: ["/gallery/school-workshop-coding.jpeg", "/gallery/school-workshop-demo.jpeg"],
+    imagePosition: "50% 50%",
+    imageAlt: "Students pose with their instructor in the Spark Academy programming classroom.",
+    title: "Kids Programming",
+    category: "Programming",
+    level: "Beginner",
+    description:
+      "Turn imagination into interactive stories, animations and games. A creative first step into the world of code.",
+    status: "Enquire to join",
+    published: true,
+    modules: [
+      "Explore computers and Scratch",
+      "Animate characters and tell stories",
+      "Build games with loops and variables",
+      "Compare conditions in Scratch and Python",
+      "Write a calculator using if, elif and else",
+      "Present a final coding project",
+    ],
+    prerequisite: "Beginner-friendly; no prior coding experience needed.",
+  },
+  {
+    slug: "advanced-programming",
+    image: "/gallery/school-workshop-demo.jpeg",
+    collage: ["/gallery/school-workshop-coding.jpeg", "/gallery/school-workshop-circuits.jpeg"],
+    imagePosition: "50% 12%",
+    imageAlt: "An instructor explains code on a laptop during a school workshop.",
+    title: "Advanced Programming",
+    category: "Programming",
+    level: "Advanced",
+    description:
+      "Explore programming logic, algorithms, web design, databases and application development with HTML, CSS, JavaScript and SQL.",
+    status: "Coming soon",
+    published: false,
+    modules: ["Detailed syllabus to be announced"],
+    prerequisite: "Prerequisites to be confirmed.",
+  },
+  {
+    slug: "kids-robotics",
+    image: "/gallery/robotics-class.jpeg",
+    collage: ["/gallery/school-workshop-rover.jpeg", "/gallery/school-workshop-build.jpeg"],
+    imagePosition: "50% 50%",
+    imageAlt: "Robotics students show their projects alongside their instructor.",
+    title: "Kids Robotics",
+    category: "Robotics",
+    level: "Beginner",
+    description:
+      "Little builders. Big possibilities. Discover electronics, coding and the joy of bringing your first robot to life.",
+    status: "Enquire to join",
+    published: true,
+    modules: [
+      "Circuits, electronics & microcontrollers",
+      "Scratch & Arduino IDE programming",
+      "LEDs, motors & sensors",
+      "Build an obstacle-avoiding robot",
+      "Final robotics competition",
+    ],
+    prerequisite: "No prior experience needed.",
+  },
+  {
+    slug: "intermediate-robotics",
+    image: "/gallery/school-workshop-build.jpeg",
+    collage: ["/gallery/robotics-class.jpeg", "/gallery/school-workshop-coding.jpeg"],
+    imagePosition: "50% 45%",
+    imageAlt: "Students work together to assemble a wheeled robot.",
+    title: "Intermediate Robotics",
+    category: "Robotics",
+    level: "Intermediate",
+    description:
+      "Program Arduino inputs, tune a line-following robot and design parts and circuits for a final build.",
+    published: false,
+    modules: [
+      "Arduino inputs and sensor logic",
+      "Motor control and line tracking",
+      "Tune a PID controller for smooth turns",
+      "Build a line-following robot",
+      "Sketch mechanical parts in Onshape",
+      "Design a PCB in EasyEDA and integrate the final project",
+    ],
+    prerequisite: "Basic programming and circuit experience recommended.",
+  },
+  {
+    slug: "advanced-robotics",
+    image: "/gallery/school-workshop-rover.jpeg",
+    collage: ["/gallery/school-workshop-build.jpeg", "/gallery/school-workshop-demo.jpeg"],
+    imagePosition: "50% 52%",
+    imageAlt: "A student-built rover with an ultrasonic sensor at a school workshop.",
+    title: "Advanced Robotics",
+    category: "Robotics",
+    level: "Advanced",
+    description:
+      "Go beyond the basics with microcontrollers, smart systems and engineering projects that solve real-world problems.",
+    status: "Enquire to join",
+    published: true,
+    modules: [
+      "Arduino outputs, relays and motor drivers",
+      "Build an obstacle-avoiding robot",
+      "Serial communication and ESP32 dashboards",
+      "PCB design in EasyEDA and 3D modelling in Fusion 360",
+      "Automation and PID line following",
+      "Introduction to Micromouse and a robotics competition",
+    ],
+    prerequisite: "Some prior robotics knowledge is recommended.",
+  },
+].map((course) => ({
+  ...course,
+  duration: course.category === "Olympiad" ? "36 weeks (planned)" : "4 months",
+  grades: course.category === "STEM" ? "Grades 1-5" : "Grade 5 onwards",
+  format: "Physical class",
+}));
+export type Course = (typeof courses)[number];
+export function filterCourses(category: string, activeOnly = false) {
+  return courses.filter(
+    (c) => (!activeOnly || c.published) && (category === "All Courses" || c.category === category),
+  );
+}
 export const faqs = [
   [
-    'Do I need any prior experience to join?',
-    'Not at all! We have courses for beginners, kids, and advanced learners. Our Kids Robotics and Programming courses are beginner-friendly, and our Advanced Robotics course is designed for those with some prior knowledge.',
+    "Do I need any prior experience to join?",
+    "Not at all! We have courses for beginners, kids, and advanced learners. Our Kids Robotics and Programming courses are beginner-friendly, and our Advanced Robotics course is designed for those with some prior knowledge.",
   ],
   [
-    'Do I need to buy a robotics kit?',
-    'We provide all necessary kits during the course. If your child wishes to continue practicing at home, we can recommend affordable kits.',
+    "Do I need to buy a robotics kit?",
+    "We provide all necessary kits during the course. If your child wishes to continue practicing at home, we can recommend affordable kits.",
   ],
   [
-    'Will I get a certificate?',
-    'Yes! Upon completing the course and final project, you’ll receive a Spark Academy Certificate of Completion.',
+    "Will I get a certificate?",
+    "Yes! Upon completing the course and final project, you’ll receive a Spark Academy Certificate of Completion.",
   ],
   [
-    'Are there any competitions or exhibitions?',
-    'Yes! We host internal competitions and prepare students for national and international robotics challenges.',
+    "Are there any competitions or exhibitions?",
+    "Yes! We host internal competitions and prepare students for national and international robotics challenges.",
   ],
   [
-    'Will my academic work clash with the course schedule?',
-    'No. Our classes are scheduled on Weekends to ensure they do not interfere with regular school or academic commitments.',
+    "Will my academic work clash with the course schedule?",
+    "No. Our classes are scheduled on Weekends to ensure they do not interfere with regular school or academic commitments.",
   ],
 ];
-export function pageHead(title:string,description:string) { return {meta:[{title:`${title} | Spark Academy`},{name:'description',content:description},{property:'og:title',content:`${title} | Spark Academy`},{property:'og:description',content:description},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary_large_image'}]}; }
+export function pageHead(title: string, description: string) {
+  return {
+    meta: [
+      { title: `${title} | Spark Academy` },
+      { name: "description", content: description },
+      { property: "og:title", content: `${title} | Spark Academy` },
+      { property: "og:description", content: description },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  };
+}

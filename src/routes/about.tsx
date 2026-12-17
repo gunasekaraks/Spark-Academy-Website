@@ -22,6 +22,7 @@ const team: {
   linkedin?: string;
   portraitPosition?: string;
   portraitScale?: number;
+  portraitOffset?: string;
 }[] = [
   {
     name: "Kavin Gunasekara",
@@ -45,7 +46,7 @@ const team: {
     institution: moratuwa,
     portrait: "sonath.jpg",
     linkedin: "sonath-kirindage-b94719311",
-    portraitPosition: "center 16%",
+    portraitPosition: "center top",
     portraitScale: 1.6,
   },
   {
@@ -62,8 +63,9 @@ const team: {
     detail: electronics,
     institution: moratuwa,
     portrait: "nethmini.jpg",
-    portraitPosition: "center 46%",
-    portraitScale: 1.5,
+    linkedin: "nethmini-kavindya-ba76b032b",
+    portraitPosition: "48% 52%",
+    portraitScale: 2.05,
   },
   {
     name: "Dineth Sewmina",
@@ -86,7 +88,7 @@ const team: {
     institution: "University of Westminster (IIT), undergraduate",
     portrait: "chaman.jpg",
     linkedin: "chaman-adithya-6747342b9",
-    portraitPosition: "44% 25%",
+    portraitPosition: "44% top",
     portraitScale: 1.5,
   },
   {
@@ -94,7 +96,15 @@ const team: {
     detail: "Matara district first place in Physical Science",
     institution: "2024 Granum Award winner",
     portrait: "dinil.jpg",
+    portraitOffset: "0 8%",
     portraitPosition: "center top",
+  },
+  {
+    name: "Sanuda Amarasinghe",
+    detail: "10th place in Physical Science, Matara District",
+    portrait: "sanuda.jpg",
+    portraitPosition: "43% 12%",
+    portraitScale: 1.4,
   },
 ];
 
@@ -114,10 +124,11 @@ function Team() {
               linkedin,
               portraitPosition,
               portraitScale,
+              portraitOffset,
             }) => (
               <article key={name} className="team-card">
                 {portrait ? (
-                  <div className="team-portrait">
+                  <div className="team-portrait" style={{ background: portraitOffset ? "#475c7a" : undefined }}>
                     <img
                       src={`/team/${portrait}`}
                       alt=""
@@ -128,6 +139,8 @@ function Team() {
                         objectPosition: portraitPosition,
                         transformOrigin: portraitPosition,
                         scale: portraitScale,
+                        translate: portraitOffset,
+                        maskImage: portraitOffset ? "linear-gradient(transparent, black 3%)" : undefined,
                       }}
                     />
                   </div>

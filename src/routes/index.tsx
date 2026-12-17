@@ -7,7 +7,7 @@ import { categories, filterCourses, pageHead } from '../lib/academy';
 
 const classroomShorts = ['rNbvNxVCGGA', 'tqEXHsajRJk', 'AnVQWBOinEI', 'Zcjfn6bRyVU'];
 export const Route=createFileRoute('/')({validateSearch:(s:Record<string,unknown>):{category?:string}=>({category:typeof s['category']==='string'?s['category']:'All Courses'}),head:()=>pageHead('Empowering Young Minds to Build the Future','Hands-on robotics, programming and STEM education for the next generation of innovators in Sri Lanka.'),component:Index});
-function Index(){const {category='All Courses'}=Route.useSearch();const navigate=Route.useNavigate();const visible=filterCourses(categories.includes(category)?category:'All Courses',true);return <>
+function Index(){const {category='All Courses'}=Route.useSearch();const navigate=Route.useNavigate();const visible=filterCourses(categories.includes(category)?category:'All Courses');return <>
 <section className="hero">
   <div className="container hero-content">
     <div className="hero-copy">
